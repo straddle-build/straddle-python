@@ -61,7 +61,7 @@ class PayoutsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PayoutResponse:
         """
-        Returns a payout by its unique identifier.
+        Returns a payout by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the payout.
@@ -486,7 +486,7 @@ class PayoutsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UnmaskedPayoutResponse:
         """
-        Return a payout with its sensitive fields unmasked.
+        Returns a payout by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the payout.
@@ -696,7 +696,7 @@ class AsyncPayoutsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PayoutResponse:
         """
-        Returns a payout by its unique identifier.
+        Returns a payout by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the payout.
@@ -1121,7 +1121,7 @@ class AsyncPayoutsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UnmaskedPayoutResponse:
         """
-        Return a payout with its sensitive fields unmasked.
+        Returns a payout by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the payout.

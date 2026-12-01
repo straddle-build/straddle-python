@@ -18,7 +18,7 @@ __all__ = ["PaykeyEventV1WebhookEvent", "Data", "DataStatusDetails", "DataBankDa
 
 class DataBalance(BaseModel):
     account_balance: Optional[float] = None
-    """Most recently retrieved account balance in dollars."""
+    """Most recently retrieved account balance in dollars. Unlike REST paykey responses, which report `account_balance` in cents, this webhook field uses dollars."""
 
     updated_at: Optional[datetime] = None
     """Timestamp of the most recent account balance update."""

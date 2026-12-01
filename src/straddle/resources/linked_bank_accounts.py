@@ -155,7 +155,7 @@ class LinkedBankAccountsResource(SyncAPIResource):
 
         Example:
             ```python
-            linked_bank_account = client.linked_bank_accounts.list(
+            linked_bank_accounts = client.linked_bank_accounts.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -553,7 +553,7 @@ class AsyncLinkedBankAccountsResource(AsyncAPIResource):
 
         Example:
             ```python
-            linked_bank_account = await client.linked_bank_accounts.list(
+            linked_bank_accounts = await client.linked_bank_accounts.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",

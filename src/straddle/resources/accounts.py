@@ -56,7 +56,7 @@ class AccountsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AccountResponse:
         """
-        Returns the account with the specified ID.
+        Returns the account with the specified `account_id`. Includes the account's status, business profile, capabilities, settings, and access level.
 
         Args:
             account_id: The ID of the account.
@@ -278,7 +278,7 @@ class AccountsResource(SyncAPIResource):
 
         Example:
             ```python
-            account = client.accounts.list(
+            accounts = client.accounts.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -459,7 +459,7 @@ class AsyncAccountsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AccountResponse:
         """
-        Returns the account with the specified ID.
+        Returns the account with the specified `account_id`. Includes the account's status, business profile, capabilities, settings, and access level.
 
         Args:
             account_id: The ID of the account.
@@ -681,7 +681,7 @@ class AsyncAccountsResource(AsyncAPIResource):
 
         Example:
             ```python
-            account = await client.accounts.list(
+            accounts = await client.accounts.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",

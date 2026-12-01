@@ -76,7 +76,7 @@ class CapabilityRequestsResource(SyncAPIResource):
 
         Example:
             ```python
-            capability_request = client.capability_requests.create(
+            capability_requests = client.capability_requests.create(
                 account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
             ```
@@ -152,7 +152,7 @@ class CapabilityRequestsResource(SyncAPIResource):
 
         Example:
             ```python
-            capability_request = client.capability_requests.list(
+            capability_requests = client.capability_requests.list(
                 account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 page_number=1,
                 page_size=100,
@@ -244,7 +244,7 @@ class AsyncCapabilityRequestsResource(AsyncAPIResource):
 
         Example:
             ```python
-            capability_request = await client.capability_requests.create(
+            capability_requests = await client.capability_requests.create(
                 account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
             ```
@@ -320,7 +320,7 @@ class AsyncCapabilityRequestsResource(AsyncAPIResource):
 
         Example:
             ```python
-            capability_request = await client.capability_requests.list(
+            capability_requests = await client.capability_requests.list(
                 account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 page_number=1,
                 page_size=100,

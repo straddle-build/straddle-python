@@ -86,7 +86,7 @@ class PaymentsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PaymentSummaryList:
         """
-        Returns a paged list of charges and payouts that match the filters.
+        Returns a paginated list of charges and payouts matching the specified filters. Supports filtering by payment type, status, customer, paykey, amount range, and dates.
 
         Args:
             page_number: Page number to return.
@@ -135,7 +135,7 @@ class PaymentsResource(SyncAPIResource):
 
         Example:
             ```python
-            payment = client.payments.list(
+            payment_summaries = client.payments.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -257,7 +257,7 @@ class AsyncPaymentsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PaymentSummaryList:
         """
-        Returns a paged list of charges and payouts that match the filters.
+        Returns a paginated list of charges and payouts matching the specified filters. Supports filtering by payment type, status, customer, paykey, amount range, and dates.
 
         Args:
             page_number: Page number to return.
@@ -306,7 +306,7 @@ class AsyncPaymentsResource(AsyncAPIResource):
 
         Example:
             ```python
-            payment = await client.payments.list(
+            payment_summaries = await client.payments.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",

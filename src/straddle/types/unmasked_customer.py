@@ -7,10 +7,10 @@ from .._models import BaseModel
 
 from .customer_type import CustomerType
 from .customer_status import CustomerStatus
+from .customer_address import CustomerAddress
 from .unmasked_compliance_profile import UnmaskedComplianceProfile
 from .customer_device import CustomerDevice
 from .customer_configuration import CustomerConfiguration
-from .customer_address import CustomerAddress
 
 __all__ = ["UnmaskedCustomer"]
 
