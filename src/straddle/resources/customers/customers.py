@@ -70,7 +70,7 @@ class CustomersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CustomerResponse:
         """
-        Returns a customer by `id`.
+        Returns a customer by its unique `id`. Includes the customer's profile, verification status, compliance profile, and metadata.
 
         Args:
             id: Unique identifier for the customer.
@@ -133,7 +133,7 @@ class CustomersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CustomerResponse:
         """
-        Updates an existing customer's profile, status, and metadata.
+        Updates an existing customer's profile, status, compliance profile, and metadata. Returns the updated customer record.
 
         Args:
             id: Unique identifier for the customer.
@@ -319,7 +319,7 @@ class CustomersResource(SyncAPIResource):
 
         Example:
             ```python
-            customer = client.customers.list(
+            customer_summaries = client.customers.list(
                 page_number=1,
                 page_size=100,
                 sort_order="asc",
@@ -385,7 +385,7 @@ class CustomersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CustomerResponse:
         """
-        Creates a customer and starts identity, fraud, and risk assessments.
+        Creates a customer record and starts identity, fraud, and risk assessments. Returns the created customer with its status, profile details, compliance profile, and configuration.
 
         Args:
             name: Full name for an individual customer or business name for a business customer.
@@ -597,7 +597,7 @@ class AsyncCustomersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CustomerResponse:
         """
-        Returns a customer by `id`.
+        Returns a customer by its unique `id`. Includes the customer's profile, verification status, compliance profile, and metadata.
 
         Args:
             id: Unique identifier for the customer.
@@ -660,7 +660,7 @@ class AsyncCustomersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CustomerResponse:
         """
-        Updates an existing customer's profile, status, and metadata.
+        Updates an existing customer's profile, status, compliance profile, and metadata. Returns the updated customer record.
 
         Args:
             id: Unique identifier for the customer.
@@ -846,7 +846,7 @@ class AsyncCustomersResource(AsyncAPIResource):
 
         Example:
             ```python
-            customer = await client.customers.list(
+            customer_summaries = await client.customers.list(
                 page_number=1,
                 page_size=100,
                 sort_order="asc",
@@ -912,7 +912,7 @@ class AsyncCustomersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CustomerResponse:
         """
-        Creates a customer and starts identity, fraud, and risk assessments.
+        Creates a customer record and starts identity, fraud, and risk assessments. Returns the created customer with its status, profile details, compliance profile, and configuration.
 
         Args:
             name: Full name for an individual customer or business name for a business customer.

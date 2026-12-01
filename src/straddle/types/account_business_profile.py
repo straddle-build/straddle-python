@@ -4,9 +4,9 @@ from typing import Optional
 
 from .._models import BaseModel
 
+from .account_address import AccountAddress
 from .account_industry import AccountIndustry
 from .account_support_channels import AccountSupportChannels
-from .account_address import AccountAddress
 
 __all__ = ["AccountBusinessProfile"]
 

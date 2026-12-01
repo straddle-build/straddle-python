@@ -172,7 +172,7 @@ class RepresentativesResource(SyncAPIResource):
 
         Example:
             ```python
-            representative = client.representatives.list(
+            representatives = client.representatives.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -314,7 +314,7 @@ class RepresentativesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RepresentativeResponse:
         """
-        Returns the representative with the specified ID.
+        Returns the representative with the specified `representative_id`. Includes personal details, verification status, and ownership or control relationship flags.
 
         Args:
             representative_id: The ID of the representative.
@@ -543,7 +543,7 @@ class AsyncRepresentativesResource(AsyncAPIResource):
 
         Example:
             ```python
-            representative = await client.representatives.list(
+            representatives = await client.representatives.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -685,7 +685,7 @@ class AsyncRepresentativesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RepresentativeResponse:
         """
-        Returns the representative with the specified ID.
+        Returns the representative with the specified `representative_id`. Includes personal details, verification status, and ownership or control relationship flags.
 
         Args:
             representative_id: The ID of the representative.

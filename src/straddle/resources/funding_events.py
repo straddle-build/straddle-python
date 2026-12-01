@@ -72,7 +72,7 @@ class FundingEventsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FundingEventSummaryList:
         """
-        Returns a paginated list of funding events that match the specified filters.
+        Returns a paginated list of funding event summaries matching the specified filters. Supports filtering by direction, event type, status, trace ID, and creation dates.
 
         Args:
             page_number: Results page number. Starts at page 1.
@@ -102,9 +102,10 @@ class FundingEventsResource(SyncAPIResource):
 
         Example:
             ```python
-            funding_event = client.funding_events.list(
+            funding_event_summaries = client.funding_events.list(
                 page_number=1,
                 page_size=100,
+                sort_by="id",
                 sort_order="asc",
             )
             ```
@@ -288,7 +289,7 @@ class FundingEventsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FundingEventPaymentList:
         """
-        Returns a paginated list of payments included in the funding event.
+        Returns a paginated list of payments included in the specified funding event `id`. Includes each payment's type, status, amounts, and trace IDs.
 
         Args:
             id: Unique identifier for the funding event.
@@ -313,7 +314,7 @@ class FundingEventsResource(SyncAPIResource):
 
         Example:
             ```python
-            funding_event = client.funding_events.list_payments(
+            funding_event_payments = client.funding_events.list_payments(
                 id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 default_sort_order="asc",
                 sort_order="asc",
@@ -390,7 +391,7 @@ class AsyncFundingEventsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FundingEventSummaryList:
         """
-        Returns a paginated list of funding events that match the specified filters.
+        Returns a paginated list of funding event summaries matching the specified filters. Supports filtering by direction, event type, status, trace ID, and creation dates.
 
         Args:
             page_number: Results page number. Starts at page 1.
@@ -420,9 +421,10 @@ class AsyncFundingEventsResource(AsyncAPIResource):
 
         Example:
             ```python
-            funding_event = await client.funding_events.list(
+            funding_event_summaries = await client.funding_events.list(
                 page_number=1,
                 page_size=100,
+                sort_by="id",
                 sort_order="asc",
             )
             ```
@@ -606,7 +608,7 @@ class AsyncFundingEventsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FundingEventPaymentList:
         """
-        Returns a paginated list of payments included in the funding event.
+        Returns a paginated list of payments included in the specified funding event `id`. Includes each payment's type, status, amounts, and trace IDs.
 
         Args:
             id: Unique identifier for the funding event.
@@ -631,7 +633,7 @@ class AsyncFundingEventsResource(AsyncAPIResource):
 
         Example:
             ```python
-            funding_event = await client.funding_events.list_payments(
+            funding_event_payments = await client.funding_events.list_payments(
                 id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 default_sort_order="asc",
                 sort_order="asc",

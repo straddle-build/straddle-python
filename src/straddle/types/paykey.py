@@ -44,7 +44,7 @@ class Paykey(BaseModel):
     """Timestamp of the most recent update to the paykey."""
 
     paykey: str
-    """Masked paykey value."""
+    """Paykey value. Paykey create responses return the full value for creating payments. Store it securely. Other responses return it masked."""
 
     bank_data: Optional[PaykeyBankDetails] = None
 

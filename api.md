@@ -108,7 +108,7 @@ Accounts represent businesses that use Straddle through a platform.
 
 ### Get an account
 
-Returns the account with the specified ID.
+Returns the account with the specified `account_id`. Includes the account's status, business profile, capabilities, settings, and access level.
 
 | Direction | Type |
 | --- | --- |
@@ -164,7 +164,7 @@ Returns a paginated list of accounts for your platform. Filter the list by statu
 | Response | [`AccountList`](./src/straddle/types/account_list.py) |
 
 ```python
-account = client.accounts.list(
+accounts = client.accounts.list(
     page_number=1,
     page_size=100,
     sort_by="id",
@@ -217,7 +217,7 @@ Creates one or more capability requests for an account and returns the resulting
 | Response | [`CapabilityRequestList`](./src/straddle/types/capability_request_list.py) |
 
 ```python
-capability_request = client.capability_requests.create(
+capability_requests = client.capability_requests.create(
     account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
 ```
@@ -232,7 +232,7 @@ Returns a paginated list of capability requests for an account. Filter the list 
 | Response | [`CapabilityRequestList`](./src/straddle/types/capability_request_list.py) |
 
 ```python
-capability_request = client.capability_requests.list(
+capability_requests = client.capability_requests.list(
     account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     page_number=1,
     page_size=100,
@@ -270,7 +270,7 @@ Returns a paginated list of linked bank accounts. Filter the list by account, sc
 | Response | [`LinkedBankAccountList`](./src/straddle/types/linked_bank_account_list.py) |
 
 ```python
-linked_bank_account = client.linked_bank_accounts.list(
+linked_bank_accounts = client.linked_bank_accounts.list(
     page_number=1,
     page_size=100,
     sort_by="id",
@@ -365,7 +365,7 @@ Returns a paginated list of organizations for your platform. Filter the list by 
 | Response | [`OrganizationList`](./src/straddle/types/organization_list.py) |
 
 ```python
-organization = client.organizations.list(
+organizations = client.organizations.list(
     page_number=1,
     page_size=100,
     sort_by="id",
@@ -375,7 +375,7 @@ organization = client.organizations.list(
 
 ### Get an organization
 
-Returns the organization with the specified ID.
+Returns the organization with the specified `organization_id`. Includes the organization's name, `external_id`, metadata, and timestamps.
 
 | Direction | Type |
 | --- | --- |
@@ -423,7 +423,7 @@ Returns a paginated list of representatives. Filter the list by account, organiz
 | Response | [`RepresentativeList`](./src/straddle/types/representative_list.py) |
 
 ```python
-representative = client.representatives.list(
+representatives = client.representatives.list(
     page_number=1,
     page_size=100,
     sort_by="id",
@@ -455,7 +455,7 @@ representative = client.representatives.update(
 
 ### Get a representative
 
-Returns the representative with the specified ID.
+Returns the representative with the specified `representative_id`. Includes personal details, verification status, and ownership or control relationship flags.
 
 | Direction | Type |
 | --- | --- |
@@ -487,7 +487,7 @@ Bridge connects customer bank accounts and creates paykeys from supported provid
 
 ### Create a paykey from bank account details
 
-Creates a paykey from a routing number, account number, and account type.
+Creates a paykey directly from a customer's `routing_number`, `account_number`, and `account_type`. Returns the new paykey with its status and bank details.
 
 | Direction | Type |
 | --- | --- |
@@ -505,7 +505,7 @@ bridge = client.bridge.create_bank_account_paykey(
 
 ### Create a paykey from a Plaid token
 
-Creates a paykey from a Plaid processor token.
+Creates a paykey from a customer's `plaid_token`. Returns the created paykey with its status, institution name, and bank details.
 
 | Direction | Type |
 | --- | --- |
@@ -521,7 +521,7 @@ bridge = client.bridge.create_plaid_paykey(
 
 ### Create a Bridge widget session token
 
-Creates a session token for the Bridge widget.
+Creates a `bridge_token` for a customer to initialize the Bridge widget. Use this token to connect bank accounts and create paykeys.
 
 | Direction | Type |
 | --- | --- |
@@ -536,7 +536,7 @@ bridge = client.bridge.create_token(
 
 ### Create a paykey from a Quiltt token
 
-Creates a paykey from a Quiltt processor token.
+Creates a paykey from a customer's `quiltt_token`. Returns the created paykey with its unmasked `paykey` value, status, and bank details.
 
 | Direction | Type |
 | --- | --- |
@@ -556,7 +556,7 @@ Customers are individuals or businesses that send or receive payments through yo
 
 ### Get a customer
 
-Returns a customer by `id`.
+Returns a customer by its unique `id`. Includes the customer's profile, verification status, compliance profile, and metadata.
 
 | Direction | Type |
 | --- | --- |
@@ -570,7 +570,7 @@ customer = client.customers.retrieve(
 
 ### Update a customer
 
-Updates an existing customer's profile, status, and metadata.
+Updates an existing customer's profile, status, compliance profile, and metadata. Returns the updated customer record.
 
 | Direction | Type |
 | --- | --- |
@@ -612,7 +612,7 @@ Returns a paginated list of customers for the account. Optional query parameters
 | Response | [`CustomerSummaryList`](./src/straddle/types/customer_summary_list.py) |
 
 ```python
-customer = client.customers.list(
+customer_summaries = client.customers.list(
     page_number=1,
     page_size=100,
     sort_order="asc",
@@ -621,7 +621,7 @@ customer = client.customers.list(
 
 ### Create a customer
 
-Creates a customer and starts identity, fraud, and risk assessments.
+Creates a customer record and starts identity, fraud, and risk assessments. Returns the created customer with its status, profile details, compliance profile, and configuration.
 
 | Direction | Type |
 | --- | --- |
@@ -742,7 +742,7 @@ Returns a paginated list of paykeys for the account. Optional query parameters f
 | Response | [`PaykeySummaryList`](./src/straddle/types/paykey_summary_list.py) |
 
 ```python
-paykey = client.paykeys.list(
+paykey_summaries = client.paykeys.list(
     page_number=1,
     page_size=100,
     sort_order="asc",
@@ -765,7 +765,7 @@ paykey = client.paykeys.reveal(
 
 ### Cancel a paykey
 
-Cancels a paykey so it cannot be used for new payments.
+Cancels a paykey by `id` so it cannot be used for new payments. Accepts an optional cancellation `reason` and returns the updated paykey.
 
 | Direction | Type |
 | --- | --- |
@@ -861,7 +861,7 @@ Charges debit a customer's bank account through a paykey.
 
 ### Get a charge
 
-Returns a charge by its unique identifier.
+Returns a charge by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -961,7 +961,7 @@ charge = client.charges.cancel(
 
 ### Get an unmasked charge
 
-Return a charge with its sensitive fields unmasked.
+Returns a charge by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -1025,7 +1025,7 @@ Funding events group charge and payout activity into transfers between Straddle 
 
 ### List funding events
 
-Returns a paginated list of funding events that match the specified filters.
+Returns a paginated list of funding event summaries matching the specified filters. Supports filtering by direction, event type, status, trace ID, and creation dates.
 
 | Direction | Type |
 | --- | --- |
@@ -1033,9 +1033,10 @@ Returns a paginated list of funding events that match the specified filters.
 | Response | [`FundingEventSummaryList`](./src/straddle/types/funding_event_summary_list.py) |
 
 ```python
-funding_event = client.funding_events.list(
+funding_event_summaries = client.funding_events.list(
     page_number=1,
     page_size=100,
+    sort_by="id",
     sort_order="asc",
 )
 ```
@@ -1071,7 +1072,7 @@ funding_event = client.funding_events.simulate(
 
 ### List funding event payments
 
-Returns a paginated list of payments included in the funding event.
+Returns a paginated list of payments included in the specified funding event `id`. Includes each payment's type, status, amounts, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -1079,7 +1080,7 @@ Returns a paginated list of payments included in the funding event.
 | Response | [`FundingEventPaymentList`](./src/straddle/types/funding_event_payment_list.py) |
 
 ```python
-funding_event = client.funding_events.list_payments(
+funding_event_payments = client.funding_events.list_payments(
     id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     default_sort_order="asc",
     sort_order="asc",
@@ -1092,7 +1093,7 @@ Payments provide a combined view of charges and payouts.
 
 ### List payments
 
-Returns a paged list of charges and payouts that match the filters.
+Returns a paginated list of charges and payouts matching the specified filters. Supports filtering by payment type, status, customer, paykey, amount range, and dates.
 
 | Direction | Type |
 | --- | --- |
@@ -1100,7 +1101,7 @@ Returns a paged list of charges and payouts that match the filters.
 | Response | [`PaymentSummaryList`](./src/straddle/types/payment_summary_list.py) |
 
 ```python
-payment = client.payments.list(
+payment_summaries = client.payments.list(
     page_number=1,
     page_size=100,
     sort_by="id",
@@ -1116,7 +1117,7 @@ Payouts send money to a customer's bank account through a paykey.
 
 ### Get a payout
 
-Returns a payout by its unique identifier.
+Returns a payout by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -1214,7 +1215,7 @@ payout = client.payouts.cancel(
 
 ### Get an unmasked payout
 
-Return a payout with its sensitive fields unmasked.
+Returns a payout by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |

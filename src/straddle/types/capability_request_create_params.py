@@ -44,16 +44,16 @@ class Payouts(TypedDict, total=False):
     enable: Required[bool]
     """Whether to enable or disable payouts for the account."""
 
-    max_amount: Required[float]
+    max_amount: Required[int]
     """Maximum amount in cents for one payout."""
 
-    daily_amount: Required[float]
+    daily_amount: Required[int]
     """Daily payout amount limit in cents."""
 
     monthly_count: Required[int]
     """Maximum number of payouts per calendar month."""
 
-    monthly_amount: Required[float]
+    monthly_amount: Required[int]
     """Monthly payout amount limit in cents."""
 
 
@@ -61,14 +61,14 @@ class Charges(TypedDict, total=False):
     enable: Required[bool]
     """Whether to enable or disable charges for the account."""
 
-    max_amount: Required[float]
+    max_amount: Required[int]
     """Maximum amount in cents for one charge."""
 
-    daily_amount: Required[float]
+    daily_amount: Required[int]
     """Daily charge amount limit in cents."""
 
     monthly_count: Required[int]
     """Maximum number of charges per calendar month."""
 
-    monthly_amount: Required[float]
+    monthly_amount: Required[int]
     """Monthly charge amount limit in cents."""
