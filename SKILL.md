@@ -40,11 +40,13 @@ client = StraddleAPI(
     bearer=os.environ.get("BEARER"),
 )
 
-account = client.accounts.retrieve(
-    account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
+page = client.customers.list(
+    page_number=1,
+    page_size=10,
+    sort_order="asc",
 )
 
-print(account)
+print(page)
 ```
 
 Method names, parameter shapes, and response types are generated from the API description — do not guess them. Look up the exact call signature in [api.md](./api.md) before writing a call.
@@ -57,8 +59,10 @@ Non-success responses throw generated API errors. Error objects expose status, h
 from straddle import APIStatusError
 
 try:
-    account = client.accounts.retrieve(
-        account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    page = client.customers.list(
+        page_number=1,
+        page_size=10,
+        sort_order="asc",
     )
 except APIStatusError as err:
     print(err.status_code, err.message)
