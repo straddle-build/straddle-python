@@ -1,6 +1,6 @@
 [project]
 name = "straddle"
-version = "1.1.0" # x-release-please-version
+version = "1.1.1" # x-release-please-version
 description = "The Straddle API uses resource URLs, standard HTTP methods, and JSON request and response bodies."
 readme = "README.md"
 license = "Apache-2.0"
@@ -25,10 +25,12 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/straddle-build/straddle-python"
+Homepage = "https://straddle.com"
+Documentation = "https://docs.straddle.com"
 Source = "https://github.com/straddle-build/straddle-python"
 Issues = "https://github.com/straddle-build/straddle-python/issues"
 Changelog = "https://github.com/straddle-build/straddle-python/blob/main/CHANGELOG.md"
+Repository = "https://github.com/straddle-build/straddle-python"
 
 [project.optional-dependencies]
 aiohttp = ["aiohttp", "httpx_aiohttp>=0.1.9"]
