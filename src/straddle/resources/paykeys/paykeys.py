@@ -210,7 +210,7 @@ class PaykeysResource(SyncAPIResource):
 
         Example:
             ```python
-            paykey = client.paykeys.list(
+            paykey_summaries = client.paykeys.list(
                 page_number=1,
                 page_size=100,
                 sort_order="asc",
@@ -320,7 +320,7 @@ class PaykeysResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PaykeyResponse:
         """
-        Cancels a paykey so it cannot be used for new payments.
+        Cancels a paykey by `id` so it cannot be used for new payments. Accepts an optional cancellation `reason` and returns the updated paykey.
 
         Args:
             id: Unique identifier for the paykey.
@@ -727,7 +727,7 @@ class AsyncPaykeysResource(AsyncAPIResource):
 
         Example:
             ```python
-            paykey = await client.paykeys.list(
+            paykey_summaries = await client.paykeys.list(
                 page_number=1,
                 page_size=100,
                 sort_order="asc",
@@ -837,7 +837,7 @@ class AsyncPaykeysResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PaykeyResponse:
         """
-        Cancels a paykey so it cannot be used for new payments.
+        Cancels a paykey by `id` so it cannot be used for new payments. Accepts an optional cancellation `reason` and returns the updated paykey.
 
         Args:
             id: Unique identifier for the paykey.

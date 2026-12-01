@@ -64,7 +64,7 @@ class ChargesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ChargeResponse:
         """
-        Returns a charge by its unique identifier.
+        Returns a charge by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the charge.
@@ -494,7 +494,7 @@ class ChargesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UnmaskedChargeResponse:
         """
-        Return a charge with its sensitive fields unmasked.
+        Returns a charge by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the charge.
@@ -784,7 +784,7 @@ class AsyncChargesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ChargeResponse:
         """
-        Returns a charge by its unique identifier.
+        Returns a charge by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the charge.
@@ -1214,7 +1214,7 @@ class AsyncChargesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UnmaskedChargeResponse:
         """
-        Return a charge with its sensitive fields unmasked.
+        Returns a charge by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
         Args:
             id: Unique identifier for the charge.

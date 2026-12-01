@@ -137,7 +137,7 @@ class OrganizationsResource(SyncAPIResource):
 
         Example:
             ```python
-            organization = client.organizations.list(
+            organizations = client.organizations.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -185,7 +185,7 @@ class OrganizationsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> OrganizationResponse:
         """
-        Returns the organization with the specified ID.
+        Returns the organization with the specified `organization_id`. Includes the organization's name, `external_id`, metadata, and timestamps.
 
         Args:
             organization_id: The ID of the organization.
@@ -333,7 +333,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
 
         Example:
             ```python
-            organization = await client.organizations.list(
+            organizations = await client.organizations.list(
                 page_number=1,
                 page_size=100,
                 sort_by="id",
@@ -381,7 +381,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> OrganizationResponse:
         """
-        Returns the organization with the specified ID.
+        Returns the organization with the specified `organization_id`. Includes the organization's name, `external_id`, metadata, and timestamps.
 
         Args:
             organization_id: The ID of the organization.

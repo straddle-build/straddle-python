@@ -1,6 +1,6 @@
 [project]
 name = "straddle"
-version = "1.0.5" # x-release-please-version
+version = "1.1.0" # x-release-please-version
 description = "The Straddle API uses resource URLs, standard HTTP methods, and JSON request and response bodies."
 readme = "README.md"
 license = "Apache-2.0"
@@ -8,21 +8,34 @@ authors = [
   { name = "Straddle API" },
 ]
 requires-python = ">= 3.9"
+classifiers = [
+  "Typing :: Typed",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
   "httpx>=0.23.0, <1",
   "pydantic>=1.9.0, <3",
   "typing-extensions>=4.14, <5",
   "anyio>=3.5.0, <5",
-  "distro>=1.7.0, <2",
   "sniffio",
 ]
 
 [project.urls]
 Repository = "https://github.com/straddle-build/straddle-python"
+Source = "https://github.com/straddle-build/straddle-python"
+Issues = "https://github.com/straddle-build/straddle-python/issues"
+Changelog = "https://github.com/straddle-build/straddle-python/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 aiohttp = ["aiohttp", "httpx_aiohttp>=0.1.9"]
-webhooks = ["standardwebhooks >= 1.0.1, < 2"]
+webhooks = []
+
+[dependency-groups]
+dev = ["pytest>=8.3.4"]
 
 [build-system]
 requires = ["hatchling>=1.18.0"]
@@ -33,3 +46,6 @@ packages = ["src/straddle"]
 
 [tool.ruff]
 line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
