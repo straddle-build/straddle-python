@@ -1,8 +1,8 @@
-# Straddle Python SDK
+# Straddle API
 
 This library provides convenient access to the Straddle API from Python.
 
-The REST API documentation can be found on [docs.straddle.com](https://docs.straddle.com). The full API of this library can be found in [api.md](https://github.com/straddle-build/straddle-python/blob/main/api.md).
+The full API of this library can be found in [api.md](https://github.com/straddle-build/straddle-python/blob/main/api.md).
 
 <br />
 
@@ -11,7 +11,6 @@ The REST API documentation can be found on [docs.straddle.com](https://docs.stra
 - [Installation](#installation)
 - [Usage](#usage)
 - [API Reference](https://github.com/straddle-build/straddle-python/blob/main/api.md)
-- [Environments and account scoping](#environments-and-account-scoping)
 - [Async](#async)
 - [Authentication](#authentication)
 - [File uploads](#file-uploads)
@@ -23,7 +22,6 @@ The REST API documentation can be found on [docs.straddle.com](https://docs.stra
 - [Undocumented requests](#undocumented-requests)
 - [Logging](#logging)
 - [Requirements](#requirements)
-- [Straddle documentation and support](#straddle-documentation-and-support)
 
 <br />
 
@@ -46,28 +44,16 @@ client = StraddleAPI(
     bearer=os.environ.get("BEARER"),
 )
 
-page = client.customers.list(
-    page_number=1,
-    page_size=10,
-    sort_order="asc",
+account = client.accounts.retrieve(
+    account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
 
-print(page)
+print(account)
 ```
 
 The examples in the following sections assume a `client` configured as shown above.
 
 See the [API reference](https://github.com/straddle-build/straddle-python/blob/main/api.md) for every available operation.
-
-<br />
-
-## Environments and account scoping
-
-Create an API key in the [Straddle Dashboard](https://dashboard.straddle.com) and match it to the selected environment. Sandbox uses `https://sandbox.straddle.com` (the default) and Production uses `https://production.straddle.com`. You can also override the base URL with `STRADDLE_BASE_URL`. See [environments](https://docs.straddle.com/api-reference/environments) and [API authentication](https://docs.straddle.com/api-reference/authentication).
-
-For SaaS platform keys, pass the `Straddle-Account-Id` parameter to select the embedded account you are acting on. Direct accounts and marketplaces omit `Straddle-Account-Id` on customer, paykey, and Bridge calls and supply it only on seller-scoped operations such as charges and payouts. See [platform account scoping](https://docs.straddle.com/guides/embed/api-headers).
-
-For write operations, pass an `Idempotency-Key` (10 to 40 printable ASCII characters) and reuse the same key when retrying a request. Never reuse an idempotency key after a `400` response. See [idempotency](https://docs.straddle.com/api-reference/idempotency).
 
 <br />
 
@@ -83,10 +69,8 @@ from straddle import AsyncStraddleAPI
 
 async def main() -> None:
     client = AsyncStraddleAPI()
-    page = await client.customers.list(
-        page_number=1,
-        page_size=10,
-        sort_order="asc",
+    account = await client.accounts.retrieve(
+        account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     )
 
 
@@ -132,10 +116,8 @@ Non-success responses throw generated API errors. Error objects expose status, h
 from straddle import APIStatusError
 
 try:
-    page = client.customers.list(
-        page_number=1,
-        page_size=10,
-        sort_order="asc",
+    account = client.accounts.retrieve(
+        account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     )
 except APIStatusError as err:
     print(err.status_code, err.message)
@@ -201,13 +183,11 @@ The same resource also has:
 Prefix a call with `with_raw_response` to get the HTTP response alongside the parsed value. Its `parse()` returns what the ordinary call would have returned:
 
 ```python
-response = client.with_raw_response.customers.list(
-    page_number=1,
-    page_size=10,
-    sort_order="asc",
+response = client.with_raw_response.accounts.retrieve(
+    account_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
 print(response.status_code, response.headers)
-page = response.parse()
+account = response.parse()
 ```
 
 `with_streaming_response` returns the same response without reading its body first. Use it as a context manager, and read the body with `read()`, `iter_bytes()` or `parse()` inside the block.
@@ -244,14 +224,5 @@ These calls go through the client’s authentication, retries and timeouts like 
 ## Requirements
 
 - Python 3.9 or newer
-
-<br />
-
-## Straddle documentation and support
-
-- [API method reference](./api.md) for every generated method, parameter, and type.
-- [Straddle guides](https://docs.straddle.com) for payment flows, sandbox testing, and API concepts.
-- [API errors](https://docs.straddle.com/api-reference/errors) for status codes and recovery guidance.
-- [Straddle Dashboard](https://dashboard.straddle.com) for API keys, webhooks, and sandbox testing.
 
 Powered by Scalar.
