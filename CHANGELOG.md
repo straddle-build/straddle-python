@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.1.1](https://github.com/straddle-build/straddle-python/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* preserve PyPI Repository Project-URL (ME-806) alongside Scalar native urls ([e2afd7c](https://github.com/straddle-build/straddle-python/commit/e2afd7cc25882f7a4de006a27e7a173ffbf52ae7))
+
+
+### Chores
+
+* **api:** update generated SDK content ([2555cb4](https://github.com/straddle-build/straddle-python/commit/2555cb4a5c76b5cb648921f2424171222662cdef))
+* **api:** update generated SDK content ([d28c881](https://github.com/straddle-build/straddle-python/commit/d28c8815070c0f1005d3941e4eaab93ca2050791))
+* **api:** update generated SDK content ([98ed3db](https://github.com/straddle-build/straddle-python/commit/98ed3db17e3b11d22f39ac5b37f060c681c3d3e8))
+* use Scalar native [project.urls] metadata in pyproject.toml ([a871911](https://github.com/straddle-build/straddle-python/commit/a8719111b8455145824822c49cb9ea63082f26db))
+
+
+### Documentation
+
+* hand README.md ownership to Scalar readme.sections config ([ed82cf3](https://github.com/straddle-build/straddle-python/commit/ed82cf37b5247b6b45cc677b8a452d2c43de4e7a))
+
 ## [1.1.0](https://github.com/straddle-build/straddle-python/compare/v1.0.5...v1.1.0) (2026-12-01)
 
 
