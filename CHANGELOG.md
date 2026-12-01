@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.1.0](https://github.com/straddle-build/straddle-python/compare/v1.0.5...v1.1.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 6 breaking changes to the SDK surface.
+    - request-shape `POST v1/accounts/{p}/capability_requests.charges.max_amount` — wire-compatible primitives differ (int vs float) (review: direction-dependent; read the hunk)
+    - request-shape `POST v1/accounts/{p}/capability_requests.charges.daily_amount` — wire-compatible primitives differ (int vs float) (review: direction-dependent; read the hunk)
+    - request-shape `POST v1/accounts/{p}/capability_requests.charges.monthly_amount` — wire-compatible primitives differ (int vs float) (review: direction-dependent; read the hunk)
+    - request-shape `POST v1/accounts/{p}/capability_requests.payouts.max_amount` — wire-compatible primitives differ (int vs float) (review: direction-dependent; read the hunk)
+    - request-shape `POST v1/accounts/{p}/capability_requests.payouts.daily_amount` — wire-compatible primitives differ (int vs float) (review: direction-dependent; read the hunk)
+    - request-shape `POST v1/accounts/{p}/capability_requests.payouts.monthly_amount` — wire-compatible primitives differ (int vs float) (review: direction-dependent; read the hunk)
+
+### Features
+
+* **api:** update SDK surface (8 changes) ([47560ee](https://github.com/straddle-build/straddle-python/commit/47560ee0e549cf6be7d47b70abe7bde41ccaa69c))
+
+
+### Chores
+
+* release 1.1.0 ([99854dc](https://github.com/straddle-build/straddle-python/commit/99854dcd7388fc239d4a23b4cc4d1ca1c3ebf016))
+* temporarily align conflicting files for Scalar 0.47.0 / API 1.0.6 regeneration ([45d7c08](https://github.com/straddle-build/straddle-python/commit/45d7c089eef36a3052b329ff7d1778e9c8eabe04))
+
+
+### Documentation
+
+* refresh Python SDK quickstart and examples ([#6](https://github.com/straddle-build/straddle-python/issues/6)) ([72cbf88](https://github.com/straddle-build/straddle-python/commit/72cbf885e9199e5acd942c54ce76843da2864dfa))
+* restore Python README quickstart and PyPI Repository URL (ME-806) after 1.0.6 sync ([9dec40c](https://github.com/straddle-build/straddle-python/commit/9dec40c760498a3c5231930699069f1638385eeb))
+
 ## [1.0.5](https://github.com/straddle-build/straddle-python/compare/v1.0.4...v1.0.5) (2026-09-27)
 
 
