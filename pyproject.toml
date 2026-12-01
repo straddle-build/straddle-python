@@ -30,6 +30,7 @@ Documentation = "https://docs.straddle.com"
 Source = "https://github.com/straddle-build/straddle-python"
 Issues = "https://github.com/straddle-build/straddle-python/issues"
 Changelog = "https://github.com/straddle-build/straddle-python/blob/main/CHANGELOG.md"
+Repository = "https://github.com/straddle-build/straddle-python"
 
 [project.optional-dependencies]
 aiohttp = ["aiohttp", "httpx_aiohttp>=0.1.9"]
