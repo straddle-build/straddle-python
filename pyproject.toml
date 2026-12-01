@@ -25,7 +25,6 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/straddle-build/straddle-python"
 Source = "https://github.com/straddle-build/straddle-python"
 Issues = "https://github.com/straddle-build/straddle-python/issues"
 Changelog = "https://github.com/straddle-build/straddle-python/blob/main/CHANGELOG.md"
